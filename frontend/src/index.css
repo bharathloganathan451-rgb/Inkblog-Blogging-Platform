@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #fafaf9;
+    color: #0f172a;
+  }
+}
+
+/* Editorial prose styling */
+.editorial-prose {
+  @apply prose prose-slate prose-lg max-w-none
+    prose-headings:font-serif prose-headings:text-slate-900 prose-headings:tracking-tight
+    prose-p:text-slate-700 prose-p:leading-relaxed
+    prose-a:text-indigo-700 prose-a:no-underline hover:prose-a:underline
+    prose-blockquote:border-l-4 prose-blockquote:border-indigo-600 prose-blockquote:bg-stone-100/70 prose-blockquote:py-2 prose-blockquote:px-5 prose-blockquote:rounded-r-lg prose-blockquote:font-serif prose-blockquote:italic prose-blockquote:text-slate-800
+    prose-code:font-mono prose-code:text-sm prose-code:bg-stone-100 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-indigo-900 prose-code:before:content-none prose-code:after:content-none
+    prose-pre:bg-slate-900 prose-pre:text-slate-100 prose-pre:rounded-xl prose-pre:border prose-pre:border-slate-800
+    prose-img:rounded-xl prose-img:shadow-sm prose-img:border prose-img:border-stone-200;
+}
+
+/* Tiptap editor placeholder and focus rules */
+.ProseMirror {
+  outline: none;
+  min-height: 360px;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #94a3b8;
+  pointer-events: none;
+  height: 0;
+}
